@@ -1,6 +1,6 @@
 # Описание назначений коллекций, типов данных и сущностей
 ## Графическое представление
-![image](https://user-images.githubusercontent.com/54909102/197797522-5af6d353-1c70-4560-b358-b99b178a014d.png)
+![image](https://user-images.githubusercontent.com/54909102/197845474-596f41fd-38c3-4095-8c0b-16bfc0702e3d.png)
 ## Подробное описание
 БД содержит 3 коллекции:
 1. Autopark
@@ -8,6 +8,8 @@
 * number - гос. номер автомобиля  
 * brand - название марки авто
 * model - название модели авто
+* free - свободна ли машина
+* ready - готова ли машина к работе
 * vin - VIN номер автомобиля
 
 2. Users
@@ -35,6 +37,8 @@
   * width - ширина посылки
   * length - длина посылки
   * weight - вес посылки
+* address - адрес доставки
+* paid - оплачена ли доставка
 * expected_date - ожидаемая дата доставки
 * real_date - реальная дата доставки
 * courier_info - информация о курьере
@@ -46,6 +50,7 @@
     * brand - название марки авто
     * model - название модели авто
 * complete - выполнен ли заказ
+* cost - стоимость заказа
 
 ## Оценка удельного объема информации, хранимой в моделе
 1. Autopark
@@ -53,8 +58,10 @@
 * number - str (9 символов) - 9b 
 * brand - str - max 15b
 * model - str - max 15b
-* vin - str (17 символов) - 17b 
-Один элемент занимает 64b
+* vin - str (17 символов) - 17b
+* free - bool - 1b
+* ready - bool - 1b
+Один элемент занимает 66b
 
 
 2. Users
@@ -73,46 +80,53 @@
 * sender_info - list[str, str, str] -  105b
 * recipient_info - list[str, str, str] -  105b
 * size - list[int64, int64, int64, int64] - 32b
+* address - str - 100b
+* paid - bool  - 1b
 * expected_date - date - 4b
 * real_date - date - 4b
 * courier_info - list[str, str, str, list[str, str, str]] - 144b
 * complete - bool - 1b
-Один элемент занимает 403b
-
-Моделирование компании с 30 автомобилями, 50 сотрудниками, 1000 пользователей и 50000 заказов - 20391720b ~ 20,4Mb
+* cost - int64 - 8b
+Один элемент занимает 512b
+1980+13800+176000+25600000
+Моделирование компании с 30 автомобилями, 50 сотрудниками, 1000 пользователей и 50000 заказов - 25791780 ~ 25,8Mb
 
 ## Запросы
 * Поиск пользователя при авторизации
 ```
 db.users.findOne({login:login, password: password})
 ```
-* Создание заказа
+* Поиск всех свободных машин, готовых к работе
 ```
-db.order.insertOne({sender_info: sender, recipient_info: recipient, 
-                    size: size, expected_date: expected_date, 
-                    real_date: real_date, courier_info: None })
-```
-
-* Добавление курьера в заказ
-```
-courier = db.users.findOne({_id: courier_id})
-db.order.updateOne({_id: order_id}, {$set: {courier_info: [courier...]}})
-```
-Если используется машина
-``` 
-car = db.autopark.findOne({_id: car_id})
-courier = db.users.findOne({_id: courier_id})
-db.order.updateOne({_id: order_id}, {$set: {courier_info: [courier... [car...]]}})
+db.autopark.find({ready: true, free: true})
 ```
 * Поиск заказов с опозданием
 ```
 db.order.find({$where: function(){
    return obj.expected_date !== obj.real_date}})
 ```
+* Поиск расписания работника
+```
+db.users.findOne({_id: courier_id})['timetable']
+```
+* Поиск всех выполненных заказов
+```
+db.order.find({complete: True})
+```
+* Поиск всех заказов, выполненных определенным работником
+```
+courier = db.users.findOne({_id: id})
+db.order.find({courier_info: [courier...], complete: True})
+```
+* Поиск определенного заказа
+```
+db.order.find({_id: id})
+```
+
 
 # Аналогичная реляционная модель
 ## Графическое представление
-![image](https://user-images.githubusercontent.com/54909102/197804087-ab51553c-6735-4537-ad40-c127f0e1d775.png)
+![image](https://user-images.githubusercontent.com/54909102/197845084-ac08f7a4-46fb-484a-aa12-e8afce5024a4.png)
 ## Подробное описание
 
 1. Autopark
@@ -121,6 +135,9 @@ db.order.find({$where: function(){
 * brand - название марки авто - varchar (15 символов) - 15b 
 * model - название модели авто - varchar (15 символов) - 15b
 * vin - VIN номер автомобиля - varchar (17 символов) - 17b
+* ready - готова ли машина - bool - 1b
+* free - свободна ли машина - bool - 1b
+Один элемент занимает 66b
 
 2. Users
 * _id - уникальный идентификатор пользователя  - int64 - 8b
@@ -130,12 +147,14 @@ db.order.find({$where: function(){
 * login - логин, для входа - varchar (35 символов) - 35b  
 * password - пароль для входа - varchar (35 символов) - 35b
 * type - Тип пользователя - char - 1b 
+* Один элемент занимает 184b
 
 3. Timetable
 * _id - уникальный идентификатор расписания - int64 - 8b
 * day - день недели - varchar (2 символов) - 2b 
 * time - время работы - varchar (11 символов) - 11b 
 * user - идентификатор пользователя, кому принадлежит расписание - int64, 8b
+Один элемент занимает 29b
 
 4. Order
 * _id - уникальный идентификатор заказа - int64 - 8b
@@ -145,7 +164,18 @@ db.order.find({$where: function(){
 * width - ширина посылки - int64 - 8b
 * length - длина посылки - int64 - 8b
 * weight - вес посылки - int64 - 8b
+* address - адрес доставки - varchar - 100b
+* paid - оплачена ли доставка - bool - 1b
 * expected_date - ожидаемая дата доставки - date - 4b
 * real_date - реальная дата доставки - date - 4b
 * courier_info - информация о курьере - int64 - 8b
 * complete - выполнен ли заказ - bool - 1b
+* cost - стоимость заказа - int64 - 8b
+Один элемент занимает 182b
+
+Моделирование компании с 30 автомобилями, 50 сотрудниками (по 5 записей в расписании), 1000 пользователей и 50000 заказов - 9302430 ~ 9.3Mb
+
+
+
+
+
