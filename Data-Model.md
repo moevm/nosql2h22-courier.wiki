@@ -142,3 +142,10 @@ db.order.find({$where: function(){
 * sender_info - уникальный идентификатор отправителя - int64 - 8b
 * recipient_info - уникальный идентификатор получателя - int64 - 8b
 * height - высота посылки - int64 - 8b
+* width - ширина посылки - int64 - 8b
+* length - длина посылки - int64 - 8b
+* weight - вес посылки - int64 - 8b
+* expected_date - ожидаемая дата доставки - date - 4b
+* real_date - реальная дата доставки - date - 4b
+* courier_info - информация о курьере - int64 - 8b
+* complete - выполнен ли заказ - bool - 1b
