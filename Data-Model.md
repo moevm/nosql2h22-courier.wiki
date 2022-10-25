@@ -1,4 +1,7 @@
-## Подробное описание
+## Описание назначений коллекций, типов данных и сущностей
+
+![image](https://user-images.githubusercontent.com/54909102/197797522-5af6d353-1c70-4560-b358-b99b178a014d.png)
+
 БД содержит 3 коллекции:
 1. Autopark
 > * _id - уникальный идентификатор автомобиля
@@ -42,3 +45,69 @@
 >>> * number - гос. номер автомобиля  
 >>> * brand - название марки авто
 >>> * model - название модели авто
+> * complete - выполнен ли заказ
+
+## Оценка удельного объема информации, хранимой в модел
+1. Autopark
+> * _id - int64 - 8b
+> * number - str (9 символов) - 9b 
+> * brand - str - max 15b
+> * model - str - max 15b
+> * vin - str (17 символов) - 17b 
+Один элемент занимает 64b
+
+
+2. Users
+> * _id - уникальный идентификатор пользователя
+> * first_name - str - max 35b 
+> * second_name - str - max 35b
+> * fathers-name - str - max 35b
+> * login - str - max 35b  
+> * password - str - max 35b
+> * timetable - list(list(str, str)) - max 100b
+> * type - char - 1b
+Один элемент занимает 276b
+
+3. Orders
+> * _id - int64 - 8b
+> * sender_info - list[str, str, str] -  105b
+> * recipient_info - list[str, str, str] -  105b
+> * size - list[int64, int64, int64, int64] - 32b
+> * expected_date - date - 4b
+> * real_date - date - 4b
+> * courier_info - list[str, str, str, list[str, str, str]] - 144b
+> * complete - bool - 1b
+Один элемент занимает 403b
+
+Моделирование компании с 30 автомобилями, 50 сотрудниками, 1000 пользователей и 50000 заказов - 20391720b ~ 20,4Mb
+
+## Запросы
+* Поиск пользователя при авторизации
+```
+db.users.findOne({login:login, password: password})
+```
+* Создание заказа
+```
+db.order.insertOne({sender_info: sender, recipient_info: recipient, 
+                    size: size, expected_date: expected_date, 
+                    real_date: real_date, courier_info: None })
+```
+
+* Добавление курьера в заказ
+```
+courier = db.users.findOne({_id: courier_id})
+db.order.updateOne({_id: order_id}, {$set: {courier_info: [courier...]}})
+```
+Если используется машина
+``` 
+car = db.autopark.findOne({_id: car_id})
+courier = db.users.findOne({_id: courier_id})
+db.order.updateOne({_id: order_id}, {$set: {courier_info: [courier... [car...]]}})
+```
+* Поиск заказов с опозданием
+```
+db.order.find({$where: function(){
+   return obj.expected_date !== obj.real_date}})
+```
+
+
