@@ -103,7 +103,7 @@ db.autopark.find({ready: true, free: true})
 * Поиск заказов с опозданием
 ```
 db.order.find({$where: function(){
-   return obj.expected_date !== obj.real_date}})
+   return obj.expected_date != obj.real_date}})
 ```
 * Поиск расписания работника
 ```
@@ -175,7 +175,36 @@ db.order.find({_id: id})
 
 Моделирование компании с 30 автомобилями, 50 сотрудниками (по 5 записей в расписании), 1000 пользователей и 50000 заказов - 9302430 ~ 9.3Mb
 
+## SQL Запросы
+* Поиск пользователя при авторизации
+```sql
+SELECT * FROM Users WHERE login = login  AND password = password;
+```
+* Поиск всех свободных машин, готовых к работе
+```sql
+SELECT * FROM Autopark WHERE ready = true AND free = true;
+```
+* Поиск заказов с опозданием
+```sql
+SELECT * FROM Order WHERE expected_date != real_date;
+```
+* Поиск расписания работника
+```sql
+SELECT * FROM Timetable WHERE user = id;
+```
+* Поиск всех выполненных заказов
+```sql
+SELECT * FROM Order WHERE complete = true;
+```
+* Поиск всех заказов, выполненных определенным работником
+```sql
+SELECT * FROM Order WHERE complete = true AND courier_info = id;
+```
+* Поиск определенного заказа
+```sql
+SELECT * FROM Order WHERE _id = id;
+```
 
-
-
-
+## Сравнение моделей
+Как можно заметить из аналогичных запросов, количество запросов к моделям будет примерно идентичное.
+Количество памяти необходимое для mongodb примерно в 2.77 раза больше из-за дублирования информации для увеличения скорости работы.
