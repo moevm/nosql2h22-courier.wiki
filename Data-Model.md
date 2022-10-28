@@ -94,8 +94,6 @@
 <br>
 Один элемент занимает 512b
 <br>
-![Пример модели](https://github.com/moevm/nosql2h22-courier/blob/main/model.json)
-<br>
 
 [Пример модели](https://github.com/moevm/nosql2h22-courier/blob/main/model.json)
 
