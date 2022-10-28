@@ -94,8 +94,12 @@
 <br>
 Один элемент занимает 512b
 <br>
-[Пример модели](https://github.com/moevm/nosql2h22-courier/blob/main/model.json)
+![Пример модели](https://github.com/moevm/nosql2h22-courier/blob/main/model.json)
 <br>
+
+[Пример модели](https://github.com/moevm/nosql2h22-courier/blob/main/model.json)
+
+
 Моделирование компании с 30 автомобилями, 50 сотрудниками, 1000 пользователей и 50000 заказов - 25791780 ~ 25,8Mb
 
 <br>
