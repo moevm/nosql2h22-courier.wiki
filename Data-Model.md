@@ -1,6 +1,7 @@
 # Описание назначений коллекций, типов данных и сущностей
 ## Графическое представление
-![image](https://user-images.githubusercontent.com/54909102/197845474-596f41fd-38c3-4095-8c0b-16bfc0702e3d.png)
+![Untitled](https://user-images.githubusercontent.com/54907964/198571102-a2caf334-48ad-4624-831b-1726dad65e41.png)
+
 Коллекция Users связана с коллекцией Orders через поля ```first_name second_name fathers_name```
 <br>
 Коллекция Autopark связана с коллекцией Orders через поля ```number brand model```
