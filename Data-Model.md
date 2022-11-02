@@ -24,7 +24,7 @@
 * login - логин, для входа  
 * password - пароль для входа
 * timetable - Рассписание работы (если пользователь -- работник)
-* type - Тип пользователя
+* role - Тип пользователя
 
 3. Orders
 * _id - уникальный идетификатор пользователя
@@ -76,7 +76,7 @@
 * login - str - max 35b  
 * password - str - max 35b
 * timetable - list(list(str, str)) - max 100b
-* type - char - 1b
+* role - char - 1b
 Один элемент занимает 276b
 
 3. Orders
