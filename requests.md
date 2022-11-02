@@ -3,12 +3,12 @@
 ### Request
 | Name | Method   | Link  | request  | body  |
 |---|---|---|---|---|
-|  All orders |GET   |  `{HOST}/api/orders?filters={}` | {orders:{"all orders"}  | Non-binding arguments<br><br>In `Filter args` table|
-| Current order  |  GET | `{HOST}/api/orders?filters={id:"909-E5"}`  |  {currentOrder:{...}} |   |
-| Login  | POST  |  `{HOST}/api/login` |  {<br>token: "jwt_token",<br> user:{current User}<br>}  | {<br>email:"shit",<br> password:"123456789"<br>}  |
-|Auth|POST|`{HOST}/api/auth`|{<br>token: "jwt_token",<br> user:{current User}<br>}|{<br>token:"..."<br>}|   
-|Current tracker |POST|`{HOST}/api/tracker/find`|{<br>current_tracker _nfo:{...}<br>}|{<br>id:"909-E5"<br>}|    
-|Shifts|POST|`{HOST}/api/shifts`|{<br>name:" ",<br>type:" ",<br>time:" "<br>}|                      
+|  All orders |GET   |  `/api/orders?filters={}` | {orders:{"all orders"}  | Non-binding arguments<br><br>In `Filter args` table|
+| Current order  |  GET | `/api/orders?filters={id:"909-E5"}`  |  {currentOrder:{...}} |   |
+| Login  | POST  |  `/api/login` |  {<br>token: "jwt_token",<br> user:{current User}<br>}  | {<br>email:"shit",<br> password:"123456789"<br>}  |
+|Auth|POST|`/api/auth`|{<br>token: "jwt_token",<br> user:{current User}<br>}|{<br>token:"..."<br>}|   
+|Current tracker |POST|`/api/tracker/find`|{<br>current_tracker _nfo:{...}<br>}|{<br>id:"909-E5"<br>}|    
+|Shifts|POST|`/api/shifts`|{<br>name:" ",<br>type:" ",<br>time:" "<br>}|                      
 
  ### Filter args
 
