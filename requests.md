@@ -1,7 +1,7 @@
 ## Requests from front-end to backend
 
 ### Request
-| Name | Method   | Link  | request  | body  |
+| Name | Method   | Request  | Response  | Body  |
 |---|---|---|---|---|
 |  All orders |GET   |  `/api/orders?filters={}` | {orders:{"all orders"}  | Non-binding arguments<br><br>In `Filter args` table|
 | Current order  |  GET | `/api/orders?filters={id:"909-E5"}`  |  {currentOrder:{...}} |   |
