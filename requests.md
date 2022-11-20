@@ -8,7 +8,8 @@
 | Login  | POST  |  `/api/login` |  {<br>token: "jwt_token",<br> user:{current User}<br>}  | {<br>email:"shit",<br> password:"123456789"<br>}  |
 |Auth|POST|`/api/auth`|{<br>token: "jwt_token",<br> user:{current User}<br>}|{<br>token:"..."<br>}|   
 |Current tracker |POST|`/api/tracker/find`|{<br>current_tracker_info:{...}<br>}|{<br>id:"909-E5"<br>}|    
-|User orders|GET|`/api/orders?filters={token="jwt_token"}`|{orders:[order1, order2, ...]|                      
+|User orders|GET|`/api/orders?filters={token="jwt_token"}`|{orders:[order1, order2, ...]|     
+|Orders for specified courier|POST|  `/api/orders` | {orders:{[order1, order2, ...]}}  | { "courier_info": {key:val}|                
 
  ### Filter args
 
